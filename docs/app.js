@@ -7,7 +7,8 @@
   const API = `https://api.github.com/repos/${REPO}/issues`;
   const WEB = `https://github.com/${REPO}`;
   const CACHE_KEY = "feedback-issues-v1";
-  const CACHE_MS = 5 * 60 * 1000;
+  const CACHE_MS = 60 * 1000;
+  const RETURN_MS = 15 * 1000;
   const MAX_PAGES = 5;
 
   const STATUSES = [
@@ -38,7 +39,7 @@
     return e;
   };
 
-  const state = { loaded: false, items: [], status: "active", type: "all", sort: "votes", q: "" };
+  const state = { at: 0, loaded: false, items: [], status: "active", type: "all", sort: "votes", q: "" };
 
   function normalize(raw) {
     const names = raw.labels.map((l) => (typeof l === "string" ? l : l.name));
@@ -89,17 +90,17 @@
     }
   }
 
-  async function load() {
+  async function load(maxAge = CACHE_MS) {
     const cached = readCache();
-    if (cached && Date.now() - cached.at < CACHE_MS) return { raw: cached.raw };
+    if (cached && Date.now() - cached.at < maxAge) return { raw: cached.raw, at: cached.at };
     try {
       const raw = await fetchAll();
       try {
         localStorage.setItem(CACHE_KEY, JSON.stringify({ at: Date.now(), raw }));
       } catch {}
-      return { raw };
+      return { raw, at: Date.now() };
     } catch (err) {
-      if (cached) return { raw: cached.raw, stale: true };
+      if (cached) return { raw: cached.raw, at: cached.at, stale: true };
       throw err;
     }
   }
@@ -264,9 +265,18 @@
     render();
     showNotice("Loading…");
 
+    await refresh();
+    // A vote is cast on the issue's own page, so refetch when the visitor comes back to this tab.
+    document.addEventListener("visibilitychange", () => {
+      if (document.visibilityState === "visible" && Date.now() - state.at > RETURN_MS) refresh(RETURN_MS);
+    });
+  }
+
+  async function refresh(maxAge) {
     try {
-      const { raw, stale } = await load();
+      const { raw, at, stale } = await load(maxAge);
       state.items = raw.map(normalize);
+      state.at = at;
       state.loaded = true;
       showNotice(stale ? "GitHub could not be reached, so these votes may be out of date." : "");
     } catch (err) {
