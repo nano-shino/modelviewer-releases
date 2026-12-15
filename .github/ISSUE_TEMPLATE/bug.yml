@@ -28,10 +28,16 @@ body:
     id: version
     attributes:
       label: Model Viewer version
-      description: The version of the installer or zip you downloaded, as shown on the Releases page.
+      description: Filled in by Help > Report a Bug in the app. Otherwise, the version of the installer or zip you downloaded.
       placeholder: "0.1.0"
     validations:
       required: true
+  - type: textarea
+    id: repro
+    attributes:
+      label: Repro parameters
+      description: Filled in by Help > Report a Bug in the app, so the frame you saw can be opened again. Leave as is.
+      render: shell
   - type: dropdown
     id: game
     attributes:
