@@ -1,0 +1,51 @@
+name: Bug report
+description: Something in Model Viewer is broken or looks wrong.
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Please search the [dashboard](https://nano-shino.github.io/modelviewer-releases/) first. If the bug is already
+        there, upvote it instead of opening a new one.
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened?
+      description: Say what you saw and what you expected to see.
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      description: Which game and character, and what you clicked.
+      placeholder: |
+        1. Open the viewer and pick a character
+        2. ...
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Model Viewer version
+      description: The version of the installer or zip you downloaded, as shown on the Releases page.
+      placeholder: "0.1.0"
+    validations:
+      required: true
+  - type: dropdown
+    id: game
+    attributes:
+      label: Game
+      options:
+        - Endfield
+        - Zenless Zone Zero
+        - Not game-specific
+    validations:
+      required: true
+  - type: textarea
+    id: extra
+    attributes:
+      label: Screenshots or logs
+      description: |
+        Drag images in here. Please blur or crop out your player ID and any file paths that contain your user name
+        before you post.

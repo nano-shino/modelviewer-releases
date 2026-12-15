@@ -1,0 +1,5 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Browse and upvote existing requests
+    url: https://nano-shino.github.io/modelviewer-releases/
+    about: Check whether someone already asked, and add your vote there instead of opening a duplicate.

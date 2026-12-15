@@ -1,0 +1,32 @@
+name: Feature request
+description: Suggest something Model Viewer should do.
+labels: [enhancement]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Please search the [dashboard](https://nano-shino.github.io/modelviewer-releases/) first. If someone already
+        asked for this, upvote it instead of opening a new one.
+  - type: textarea
+    id: problem
+    attributes:
+      label: What are you trying to do?
+      description: Describe the problem, not just the solution. It helps to rank and design the request.
+    validations:
+      required: true
+  - type: textarea
+    id: idea
+    attributes:
+      label: What would you like to see?
+    validations:
+      required: true
+  - type: dropdown
+    id: game
+    attributes:
+      label: Game
+      options:
+        - Endfield
+        - Zenless Zone Zero
+        - Both or not game-specific
+    validations:
+      required: true

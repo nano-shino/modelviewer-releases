@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Model Viewer feedback</title>
+  <meta name="description" content="Report bugs, request features, and upvote the ones you want most.">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="top">
+    <div class="wrap">
+      <div class="title">
+        <h1>Model Viewer feedback</h1>
+        <p>Report a bug or ask for a feature. Votes show what to build next.</p>
+      </div>
+      <div class="actions">
+        <a class="btn" id="new-bug" href="#" target="_blank" rel="noopener">Report a bug</a>
+        <a class="btn primary" id="new-feature" href="#" target="_blank" rel="noopener">Request a feature</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <nav class="tabs" id="status-tabs" aria-label="Status"></nav>
+
+    <div class="controls">
+      <div class="seg" id="type-seg" role="group" aria-label="Type"></div>
+      <label class="search">
+        <span class="sr">Search</span>
+        <input id="q" type="search" placeholder="Search requests" autocomplete="off">
+      </label>
+      <label class="sort">
+        <span class="sr">Sort by</span>
+        <select id="sort">
+          <option value="votes">Most votes</option>
+          <option value="new">Newest</option>
+          <option value="updated">Recently updated</option>
+          <option value="comments">Most discussed</option>
+        </select>
+      </label>
+    </div>
+
+    <p class="notice" id="notice" role="status" hidden></p>
+    <ol class="list" id="list" aria-live="polite"></ol>
+    <p class="empty" id="empty" hidden></p>
+  </main>
+
+  <footer class="wrap foot">
+    <p>
+      A vote is a 👍 reaction on the GitHub issue. Open a request, click the 👍 under its first post, and it counts here.
+      You need a GitHub account to vote. Before you open a new request, search for an existing one and vote for that.
+    </p>
+    <p><a id="all-issues" href="#" target="_blank" rel="noopener">All issues on GitHub</a></p>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
