@@ -173,7 +173,7 @@
     vote.target = "_blank";
     vote.rel = "noopener";
     vote.title = "Open on GitHub and add a 👍 to vote";
-    vote.setAttribute("aria-label", `${item.votes} votes. Open #${item.number} on GitHub to vote`);
+    vote.setAttribute("aria-label", `${item.votes} ${item.votes === 1 ? "vote" : "votes"}. Open #${item.number} on GitHub to vote`);
     vote.append(arrow(), el("b", "", String(item.votes)));
 
     const main = el("div", "main");
